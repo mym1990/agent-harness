@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX Storyboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-left">
+      <h1>UX Storyboard</h1>
+    </div>
+    <div class="header-right">
+      <button id="add-section-btn" class="btn btn-primary">+ Section</button>
+      <button id="export-btn" class="btn btn-secondary">Export</button>
+      <button id="import-btn" class="btn btn-secondary">Import</button>
+      <input type="file" id="import-file" accept=".json" hidden>
+    </div>
+  </header>
+
+  <main id="board"></main>
+
+  <!-- Card Modal -->
+  <div id="card-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Card</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="card-title-input">Title</label>
+        <input type="text" id="card-title-input" placeholder="Card title">
+
+        <label for="card-note-input">Notes</label>
+        <textarea id="card-note-input" rows="3" placeholder="Design notes, rationale, context..."></textarea>
+
+        <label for="card-link-input">Link (optional)</label>
+        <input type="url" id="card-link-input" placeholder="https://...">
+
+        <label for="card-tags-input">Tags (comma-separated)</label>
+        <input type="text" id="card-tags-input" placeholder="color, typography, hero">
+
+        <label>Image</label>
+        <div class="image-upload-area" id="image-upload-area">
+          <p>Click or drag an image here</p>
+          <input type="file" id="card-image-input" accept="image/*" hidden>
+        </div>
+        <div id="image-preview" class="image-preview hidden">
+          <img id="preview-img" src="" alt="Preview">
+          <button id="remove-image-btn" class="btn btn-small">Remove</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="card-save-btn" class="btn btn-primary">Save</button>
+        <button class="btn btn-secondary modal-close">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section Name Modal -->
+  <div id="section-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h2>New Section</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <label for="section-name-input">Section Name</label>
+        <input type="text" id="section-name-input" placeholder="e.g. Color Palette, User Flows...">
+      </div>
+      <div class="modal-footer">
+        <button id="section-save-btn" class="btn btn-primary">Create</button>
+        <button class="btn btn-secondary modal-close">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
